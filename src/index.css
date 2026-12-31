@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+#right::-webkit-scrollbar{
+display: none;
+}
+
+/* #move  {
+  animation: moveCards 2s ease-in-out infinite alternate;
+}
+
+@keyframes moveCards {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30px);
+  }
+} */
+
+#move {
+
+  animation: slide 3s ease-in-out infinite alternate;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
