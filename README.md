@@ -1,16 +1,69 @@
-# React + Vite
+# Digital Banking Platform UI Design 💳
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, clean, and responsive Digital Banking Platform UI built with **React, Tailwind CSS, and Vite**.
 
-Currently, two official plugins are available:
+## 🚀 About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project focuses on designing a modern digital banking interface that provides a smooth and user-friendly experience. It includes a clean layout, reusable components, and a responsive design approach.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Modern and minimal UI design
+- Responsive layout
+- Reusable React components
+- Tailwind CSS styling
+- Clean navigation and interface
+- Lucide icons integration
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- JavaScript
+- Tailwind CSS
+- Vite
+- Lucide React
+- HTML5 & CSS3
+
+## 📂 Project Setup
+
+Follow these steps to run the project locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Mustufa-khan-O7/Digital-Banking-Platform-UI-Design.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd Digital-Banking-Platform-UI-Design
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+## 📸 Preview
+
+_Add your project screenshots here._
+
+## 👨‍💻 Author
+
+**Mustufa Khan**
+
+- GitHub: [@Mustufa-khan-O7](https://github.com/Mustufa-khan-O7)
+
+---
+
+⭐ If you like this project, consider giving it a star!
+
+**Built with ❤️ using React.**
