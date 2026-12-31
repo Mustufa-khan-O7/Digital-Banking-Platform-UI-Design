@@ -1,5 +1,5 @@
 import Section1 from "./componets/Section1/Section1"
-import Section2 from "./componets/Section2/Section2"
+// import Section2 from "./componets/Section2/Section2"
 
 const App = () => {
 
@@ -46,7 +46,7 @@ const App = () => {
   return (
     <div>
     <Section1 user={user} />
-    <Section2 />
+    {/* <Section2 /> */}
     </div>
   )
 }

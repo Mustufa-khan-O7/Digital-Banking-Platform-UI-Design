@@ -1,0 +1,11 @@
+/* Responsive adjustments */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  /* Tablet responsive styles will be added here */
+}
+
+/* Mobile */
+@media screen and (max-width: 640px) {
+  /* Mobile responsive styles will be added here */
+}
