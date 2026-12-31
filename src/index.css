@@ -34,54 +34,87 @@ display: none;
 
 
 
-/* =========================
-   TABLET RESPONSIVE
-========================= */
+/* ==================================
+   BASE STYLING
+================================== */
 
-@media (max-width: 1024px) {
+* {
+  box-sizing: border-box;
+}
 
-  /* Main content */
-  div:has(> #right) {
-    gap: 20px;
-    padding-left: 25px;
-    padding-right: 25px;
+#right {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#right::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================================
+   LAPTOP + DESKTOP
+================================== */
+
+#move {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+ 
+}
+
+#move img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes cardMotion {
+  from {
+    transform: translateX(0);
   }
-
-  /* Left content */
-  div:has(> #right) > div:first-child {
-    width: 35%;
-  }
-
-  /* Right cards section */
-  #right {
-    width: 65%;
-    gap: 20px;
-  }
-
-  /* Hero heading */
-  div:has(> #right) h3 {
-    font-size: 42px;
-  }
-
-  /* Hero paragraph */
-  div:has(> #right) p {
-    font-size: 16px;
-  }
-
-  /* Cards */
-  #move {
-    width: 260px;
+  to {
+    transform: translateX(-12px);
   }
 }
 
+/* Card content */
+#move > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
+/* Card description */
+#move p {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
 
-@media (max-width: 640px) {
+/* Card buttons */
+#move .flex.justify-between.items-center {
+  width: 100%;
+  gap: 10px;
+}
 
-  /* Main section */
+#move button {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (max-width: 900px) {
+
   .h-screen.w-full {
     height: auto;
     min-height: 100vh;
@@ -89,88 +122,269 @@ display: none;
 
   /* Navbar */
   .h-screen.w-full > div:first-child {
-    padding: 20px 15px;
+    width: 100%;
+    padding: 20px clamp(15px, 3vw, 30px);
     gap: 10px;
   }
 
   .h-screen.w-full > div:first-child h4 {
-    font-size: 11px;
-    padding: 9px 13px;
+    font-size: clamp(10px, 1.5vw, 14px);
+    padding: 10px 15px;
     white-space: nowrap;
   }
 
   .h-screen.w-full > div:first-child button {
-    font-size: 9px;
-    padding: 9px 12px;
-    letter-spacing: 1px;
+    font-size: clamp(9px, 1.5vw, 13px);
+    padding: 10px 14px;
+    white-space: nowrap;
   }
 
-  /* Main content layout */
-  div:has(> #right) {
+  /* Main layout */
+  .h-screen.w-full > div:nth-child(2) {
+    width: 100%;
     height: auto;
-    min-height: unset;
-    padding: 10px 15px 25px;
+    padding: 15px clamp(15px, 3vw, 30px) 30px;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 20px;
+    gap: 25px;
   }
 
-  /* Left content */
-  div:has(> #right) > div:first-child {
+  /* Left side */
+  .h-screen.w-full > div:nth-child(2) > div:first-child {
     width: 100%;
     height: auto;
   }
 
-  /* Hero text */
-  div:has(> #right) h3 {
-    font-size: clamp(35px, 10vw, 48px);
-    margin-bottom: 15px;
+  .h-screen.w-full h3 {
+    font-size: clamp(38px, 6vw, 55px);
+    line-height: 1.15;
   }
 
-  div:has(> #right) h3 span {
-    line-height: 1.2;
-  }
-
-  div:has(> #right) p {
-    font-size: 15px;
+  .h-screen.w-full p {
+    font-size: clamp(14px, 2vw, 17px);
     line-height: 1.5;
   }
 
-  /* Arrow */
-  div:has(> #right) > div:first-child > div:last-child {
+  /* Arrow hide */
+  .h-screen.w-full > div:nth-child(2) > div:first-child > div:last-child {
     display: none;
   }
 
-  /* Right cards container */
+  /* Cards area */
   #right {
     width: 100%;
-    height: 400px;
+    height: clamp(380px, 55vw, 480px);
     padding: 10px;
-    gap: 15px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
     overflow-x: auto;
     overflow-y: hidden;
-    border-radius: 20px;
   }
 
-  /* Individual cards */
   #move {
-    width: 75vw;
-    max-width: 280px;
+    width: clamp(240px, 40vw, 320px);
+    min-width: clamp(240px, 40vw, 320px);
     height: 100%;
-    border-radius: 20px;
   }
 
-  /* Card content */
   #move > div > div {
     padding: 20px;
   }
+}
 
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 600px) {
+
+  /* Main section */
+  .h-screen.w-full {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* Navbar */
+  .h-screen.w-full > div:first-child {
+    padding: 16px 12px;
+    gap: 7px;
+  }
+
+  .h-screen.w-full > div:first-child h4 {
+    font-size: 9px;
+    padding: 9px 11px;
+  }
+
+  .h-screen.w-full > div:first-child button {
+    font-size: 8px;
+    padding: 9px 10px;
+    letter-spacing: 1px;
+  }
+
+  /* Main content */
+  .h-screen.w-full > div:nth-child(2) {
+    width: 100%;
+    height: auto;
+    padding: 12px 15px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  /* Left content */
+  .h-screen.w-full > div:nth-child(2) > div:first-child {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Heading */
+  .h-screen.w-full h3 {
+    font-size: clamp(31px, 8.5vw, 42px);
+    line-height: 1.16;
+    margin-bottom: 15px;
+  }
+
+  /* Paragraph */
+  .h-screen.w-full p {
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.5;
+  }
+
+  /* Hide arrow */
+  .h-screen.w-full > div:nth-child(2) > div:first-child > div:last-child {
+    display: none;
+  }
+
+  /* Cards container */
+  #right {
+    width: 100%;
+    height: clamp(380px, 115vw, 480px);
+    padding: 8px;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: row;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 20px;
+  }
+
+  /* One card at a time */
+  #move {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-radius: 17px;
+    animation: none;
+  }
+
+  /* Card image */
+  #move img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Card overlay */
+  #move > div > div {
+    width: 100%;
+    height: 100%;
+    padding: clamp(16px, 5vw, 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Number */
+  #move h2 {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 20px;
+  }
+
+  /* Description */
   #move p {
-    font-size: 14px;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+  }
+
+  /* Bottom buttons */
+  #move .flex.justify-between.items-center {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
 
   #move button {
+    margin-left: 0;
+    padding: 9px 13px;
     font-size: 12px;
-    padding: 8px 14px;
+    white-space: nowrap;
+  }
+}
+
+/* ==================================
+   EXTRA SMALL PHONES
+================================== */
+
+@media (max-width: 360px) {
+
+  .h-screen.w-full > div:first-child h4 {
+    font-size: 8px;
+    padding: 8px;
+  }
+
+  .h-screen.w-full > div:first-child button {
+    font-size: 7px;
+    padding: 8px;
+  }
+
+  .h-screen.w-full h3 {
+    font-size: 30px;
+  }
+
+  #right {
+    height: 360px;
+  }
+
+  #move > div > div {
+    padding: 14px;
+  }
+
+  #move p {
+    font-size: 12px;
+  }
+}
+
+/* ==================================
+   LARGE DESKTOP
+================================== */
+
+@media (min-width: 1440px) {
+
+  #move {
+    width: 350px;
+  }
+
+  #right {
+    gap: 25px;
   }
 }
