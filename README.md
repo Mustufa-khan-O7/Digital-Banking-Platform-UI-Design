@@ -54,7 +54,7 @@ npm run dev
 
 ## 📸 Preview
 
-![Digital Banking Platform Preview](./public/screenshots/Homepage.png)
+![Digital Banking Platform Preview](public/screenshots/Homepage.jpg)
 
 ## 👨‍💻 Author
 
